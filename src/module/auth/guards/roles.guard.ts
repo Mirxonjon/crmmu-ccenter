@@ -14,14 +14,10 @@ export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector, private jwtService: JwtService) {}
 
   canActivate(context: ExecutionContext): boolean {
-    console.log('111');
-
     const requiredRoles = this.reflector.getAllAndOverride<RolesEnum[]>(
       ROLES_KEY,
       [context.getHandler(), context.getClass()],
     );
-
-    console.log(requiredRoles);
 
     if (!requiredRoles) {
       return true;

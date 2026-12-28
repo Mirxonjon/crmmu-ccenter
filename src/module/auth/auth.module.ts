@@ -5,12 +5,16 @@ import { PassportModule } from '@nestjs/passport';
 import { LocalStrategy } from './strategy/local.strategy';
 import { jwtStrategy } from './strategy/jwt.strategy';
 import { JwtModule } from '@nestjs/jwt';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthServise } from './auth.service';
 dotenv.config();
 
 @Module({
   imports: [
     PassportModule,
+    // Brute-force'ga qarshi: standart limit, aniq chegaralar
+    // controllerdagi @Throttle() bilan beriladi.
+    ThrottlerModule.forRoot({ ttl: 60, limit: 60 }),
     JwtModule.register({
       secret: process.env.SECRET_KEY,
       global: true,
